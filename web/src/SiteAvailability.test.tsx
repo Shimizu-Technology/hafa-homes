@@ -20,7 +20,7 @@ describe('site availability before app startup', () => {
     render(<SiteAvailability><BackendApp /></SiteAvailability>)
     await screen.findByRole('heading', { name: 'We’re working on Hafa Homes.' })
     expect(screen.queryByText('Home search is ready')).toBeNull()
-    expect(screen.getByRole('link', { name: 'shimizutechnology@gmail.com' }).getAttribute('href')).toContain('mailto:shimizutechnology@gmail.com')
+    expect(screen.getByRole('link', { name: 'support@shimizu-technology.com' }).getAttribute('href')).toContain('mailto:support@shimizu-technology.com')
     expect(fetcher).toHaveBeenCalledTimes(1)
     expect(fetcher.mock.calls[0][0]).toBe('/service-status.json')
     expect(fetcher.mock.calls[0][1].cache).toBe('no-store')

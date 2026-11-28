@@ -67,7 +67,7 @@ export function SiteAvailability({ children }: { children: ReactNode }) {
             <div className="mt-10 border-t border-[#cfdbd3] pt-6">
               <h2 className="font-semibold text-[#17211f]">Need help with your account?</h2>
               <p className="mt-2 max-w-xl text-sm leading-6 text-[#52645d]">For support, privacy questions, or an account-deletion request during the pause, contact Shimizu Technology.</p>
-              <a href="mailto:shimizutechnology@gmail.com?subject=Hafa%20Homes%20support" className="mt-3 inline-flex min-h-12 items-center break-all font-semibold text-[#0f705e] underline underline-offset-4 focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-[#0f705e]">shimizutechnology@gmail.com</a>
+              <a href="mailto:support@shimizu-technology.com?subject=Hafa%20Homes%20support" className="mt-3 inline-flex min-h-12 items-center break-all font-semibold text-[#0f705e] underline underline-offset-4 focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-[#0f705e]">support@shimizu-technology.com</a>
             </div>
           )}
           </>}

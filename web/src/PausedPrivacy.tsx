@@ -2,7 +2,7 @@ export function PausedPrivacy() {
   return (
     <div>
       <h1 className="mb-6 text-4xl font-semibold tracking-[-0.04em] text-[#0f3d35]">Hafa Homes privacy policy</h1>
-      <p className="mb-6 text-sm leading-6 text-[#52645d]">Hafa Homes is temporarily paused. For support or account deletion during the pause, email <a className="underline" href="mailto:shimizutechnology@gmail.com?subject=Hafa%20Homes%20account%20request">shimizutechnology@gmail.com</a>.</p>
+      <p className="mb-6 text-sm leading-6 text-[#52645d]">Hafa Homes is temporarily paused. For support or account deletion during the pause, email <a className="underline" href="mailto:support@shimizu-technology.com?subject=Hafa%20Homes%20account%20request">support@shimizu-technology.com</a>.</p>
       <div className="grid gap-5 rounded-[2rem] bg-white p-6 text-sm leading-7 text-[#3d4d48] shadow-sm md:p-8">
           <p><strong className="text-[#17211f]">Information we collect.</strong> Hafa Homes may collect contact details you submit through showing requests, price watch requests, saved searches, or similar forms, plus first-party app usage information such as listing views, saved homes, search filters, agent selections, and request-form interactions.</p>
           <p><strong className="text-[#17211f]">How we use it.</strong> We use submitted information and first-party search activity to respond to inquiries, coordinate real estate follow-up, suggest more relevant listings, improve listing search, troubleshoot the app, and understand aggregate product usage.</p>
