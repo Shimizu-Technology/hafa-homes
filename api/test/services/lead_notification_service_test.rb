@@ -118,6 +118,29 @@ class LeadNotificationServiceTest < ActiveSupport::TestCase
     restore_notification_env(original_env) if original_env
   end
 
+  test "new email deliveries use the MAILER_REPLY_TO override" do
+    brokerage = create_brokerage(name: "Alpha Realty", slug: "alpha")
+    lead = Lead.create!(brokerage: brokerage, lead_type: "contact", name: "Buyer", email: "buyer@example.com")
+    delivery = LeadNotificationService.queue_manual(lead, channel: "email", recipient_role: "consumer", subject: "Update")
+    captured_payload = nil
+    original_send = Resend::Emails.method(:send)
+    original_env = notification_env
+    configure_email_notifications
+    ENV["MAILER_REPLY_TO"] = "override@example.com"
+    Resend::Emails.define_singleton_method(:send) do |payload, options:|
+      captured_payload = payload
+      { "id" => "resend-override" }
+    end
+
+    LeadNotificationService.deliver!(delivery)
+
+    assert_equal "override@example.com", captured_payload[:reply_to] || captured_payload["reply_to"]
+    assert_equal "override@example.com", delivery.reload.metadata.dig("email_payload", "reply_to")
+  ensure
+    Resend::Emails.define_singleton_method(:send, original_send) if original_send
+    restore_notification_env(original_env) if original_env
+  end
+
   test "email provider failures remain retryable instead of becoming terminal immediately" do
     brokerage = create_brokerage(name: "Alpha Realty", slug: "alpha")
     lead = Lead.create!(brokerage: brokerage, lead_type: "contact", name: "Buyer", email: "buyer@example.com")

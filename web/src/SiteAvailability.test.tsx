@@ -41,6 +41,7 @@ describe('site availability before app startup', () => {
     render(<SiteAvailability><BackendApp /></SiteAvailability>)
     await screen.findByRole('heading', { name: 'Hafa Homes privacy policy' })
     expect(screen.getByText('Information we collect.')).toBeTruthy()
+    expect(screen.getByRole('link', { name: 'support@shimizu-technology.com' }).getAttribute('href')).toBe('mailto:support@shimizu-technology.com?subject=Hafa%20Homes%20account%20request')
     expect(screen.getByRole('link', { name: 'Back to Hafa Homes' }).getAttribute('href')).toBe('/')
     expect(fetcher).toHaveBeenCalledTimes(1)
   })
