@@ -8,7 +8,7 @@ Leon authorized a temporary Hafa Homes pause on October 10, 2026. Keep the stati
 
 The status file bypasses the service-worker cache and uses `no-store` headers. Service-worker shell version 2 clears the older shell cache. Existing tabs running older JavaScript may continue attempting requests until reloaded; a suspended API cannot process those requests.
 
-The currently public native iOS build `1.0.3 (17)` and internal `1.0.4 (20)` do not read this status file and have no Expo OTA configuration. Their existing connection-error behavior remains after API suspension. A new reviewed mobile build is required to display the same pause screen natively; this change does not claim to ship one. Support and account-deletion requests during the pause go to `shimizutechnology@gmail.com` through the website. Resume the API temporarily if needed to fulfill a verified request; follow the ordinary deletion workflow and preserve the user's authorization.
+The currently public native iOS build `1.0.3 (17)` and internal `1.0.4 (20)` do not read this status file and have no Expo OTA configuration. Their existing connection-error behavior remains after API suspension. A new reviewed mobile build is required to display the same pause screen natively; this change does not claim to ship one. Support and account-deletion requests during the pause go to `support@shimizu-technology.com` through the website. Resume the API temporarily if needed to fulfill a verified request; follow the ordinary deletion workflow and preserve the user's authorization.
 
 ## Pause order
 

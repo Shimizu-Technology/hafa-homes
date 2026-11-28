@@ -8,7 +8,7 @@ import { readServiceAvailability } from './src/serviceAvailability'
 // Native bundles contain the full application, but do not initialize it while paused.
 const RuntimeApp = lazy(() => import('./RuntimeApp'))
 type Availability = 'checking' | 'available' | 'paused' | 'unavailable'
-const SUPPORT_EMAIL = 'shimizutechnology@gmail.com'
+const SUPPORT_EMAIL = 'support@shimizu-technology.com'
 
 export default function App() {
   const [availability, setAvailability] = useState<Availability>('checking')

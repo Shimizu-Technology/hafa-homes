@@ -112,6 +112,30 @@ class LeadNotificationServiceTest < ActiveSupport::TestCase
     assert_equal "sent", delivery.reload.status
     assert_equal "resend-123", delivery.provider_message_id
     assert_equal "Update", delivery.metadata.dig("email_payload", "subject")
+    assert_equal "support@shimizu-technology.com", delivery.metadata.dig("email_payload", "reply_to")
+  ensure
+    Resend::Emails.define_singleton_method(:send, original_send) if original_send
+    restore_notification_env(original_env) if original_env
+  end
+
+  test "new email deliveries use the MAILER_REPLY_TO override" do
+    brokerage = create_brokerage(name: "Alpha Realty", slug: "alpha")
+    lead = Lead.create!(brokerage: brokerage, lead_type: "contact", name: "Buyer", email: "buyer@example.com")
+    delivery = LeadNotificationService.queue_manual(lead, channel: "email", recipient_role: "consumer", subject: "Update")
+    captured_payload = nil
+    original_send = Resend::Emails.method(:send)
+    original_env = notification_env
+    configure_email_notifications
+    ENV["MAILER_REPLY_TO"] = "override@example.com"
+    Resend::Emails.define_singleton_method(:send) do |payload, options:|
+      captured_payload = payload
+      { "id" => "resend-override" }
+    end
+
+    LeadNotificationService.deliver!(delivery)
+
+    assert_equal "override@example.com", captured_payload[:reply_to] || captured_payload["reply_to"]
+    assert_equal "override@example.com", delivery.reload.metadata.dig("email_payload", "reply_to")
   ensure
     Resend::Emails.define_singleton_method(:send, original_send) if original_send
     restore_notification_env(original_env) if original_env
@@ -203,6 +227,7 @@ class LeadNotificationServiceTest < ActiveSupport::TestCase
       LeadNotificationService.deliver!(delivery)
     end
     lead.update!(name: "Changed Buyer")
+    ENV["MAILER_REPLY_TO"] = "override@example.com"
     LeadNotificationService.deliver!(delivery.reload)
 
     assert_equal calls.first, calls.second
@@ -239,13 +264,14 @@ class LeadNotificationServiceTest < ActiveSupport::TestCase
   private
 
   def notification_env
-    %w[EMAIL_NOTIFICATIONS_ENABLED RESEND_API_KEY RESEND_FROM_EMAIL].to_h { |key| [ key, ENV[key] ] }
+    %w[EMAIL_NOTIFICATIONS_ENABLED RESEND_API_KEY RESEND_FROM_EMAIL MAILER_REPLY_TO].to_h { |key| [ key, ENV[key] ] }
   end
 
   def configure_email_notifications
     ENV["EMAIL_NOTIFICATIONS_ENABLED"] = "true"
     ENV["RESEND_API_KEY"] = "test-key"
     ENV["RESEND_FROM_EMAIL"] = "Hafa Homes <noreply@example.com>"
+    ENV.delete("MAILER_REPLY_TO")
   end
 
   def restore_notification_env(values)

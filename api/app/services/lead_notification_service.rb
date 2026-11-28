@@ -144,7 +144,8 @@ class LeadNotificationService
         from: from_email,
         to: delivery.recipient,
         subject: email_subject(delivery),
-        html: email_html(delivery)
+        html: email_html(delivery),
+        reply_to: ENV["MAILER_REPLY_TO"].presence || "support@shimizu-technology.com"
       }
       delivery.update!(metadata: delivery.metadata.merge("email_payload" => payload.stringify_keys))
       payload
@@ -153,7 +154,7 @@ class LeadNotificationService
     def email_payload_snapshot(snapshot)
       return unless snapshot.is_a?(Hash) && EMAIL_PAYLOAD_KEYS.all? { |key| snapshot[key].present? }
 
-      EMAIL_PAYLOAD_KEYS.index_with { |key| snapshot.fetch(key) }.symbolize_keys
+      snapshot.slice(*EMAIL_PAYLOAD_KEYS, "reply_to").symbolize_keys
     end
 
     def send_resend_email!(delivery, payload)
@@ -171,6 +172,7 @@ class LeadNotificationService
 
     def email_idempotency_key(delivery, payload)
       canonical_payload = EMAIL_PAYLOAD_KEYS.index_with { |key| payload.fetch(key.to_sym) }
+      canonical_payload["reply_to"] = payload.fetch(:reply_to) if payload.key?(:reply_to)
       digest = Digest::SHA256.hexdigest(JSON.generate(canonical_payload)).first(32)
       "notification-delivery/#{delivery.id}/#{digest}"
     end
