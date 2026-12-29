@@ -43,7 +43,7 @@ export function SiteAvailability({ children }: { children: ReactNode }) {
       : 'Hafa Homes is temporarily unavailable.'
 
   return (
-    <main className="flex min-h-dvh flex-col bg-[#f6f1e8]">
+    <main className="flex min-h-[50rem] flex-col bg-[#f6f1e8]">
       <header className="mx-auto w-full max-w-5xl px-6 py-7 sm:px-10">
         <img src="/hafa-homes-logo.svg" alt="Hafa Homes" className="h-12 w-auto max-w-full" />
       </header>
